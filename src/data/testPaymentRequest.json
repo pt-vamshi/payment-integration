@@ -1,0 +1,7 @@
+{
+  "amount": "100.00",
+  "currency": "USD",
+  "merchantId": "MERCHANT123",
+  "orderId": "ORDER456",
+  "description": "Sample payment request"
+}

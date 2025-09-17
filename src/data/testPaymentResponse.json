@@ -1,0 +1,6 @@
+{
+  "redirect": "https://example.com/payment/qr/12345",
+  "status": "success",
+  "transactionId": "TXN789",
+  "qrCode": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg=="
+}

@@ -1,13 +1,11 @@
-# Flipkart Payment Gateway API
+# Payment QR Code API
 
-A comprehensive Express.js API for Flipkart's payment gateway system with QR code generation and payment status tracking.
+A simple Express.js API for generating payment QR codes with serverless deployment support.
 
 ## Features
 
-- Flipkart payment integration
-- UPI QR code generation
-- Payment status tracking
-- Multiple payment methods support
+- RESTful API endpoints
+- QR code generation
 - CORS enabled
 - Environment-based configuration
 - AWS Lambda deployment ready
@@ -16,62 +14,28 @@ A comprehensive Express.js API for Flipkart's payment gateway system with QR cod
 ## API Endpoints
 
 ### Health Check
-- **GET** `/health` - Returns Flipkart Payment Gateway status
+- **GET** `/health` - Returns server status
 
-### QR Code Generation
-- **POST** `/api/v1/payment/qr-code` - Generates Flipkart payment QR code
+### Billing
+- **POST** `/Billing` - Generates a payment QR code
 
 #### Request Body:
 ```json
 {
-  "orderId": "FLIPKART_ORDER_12345",
-  "amount": 999.00,
-  "currency": "INR",
-  "customerId": "CUST_67890",
-  "productDetails": [
-    {
-      "productId": "PROD_001",
-      "productName": "Samsung Galaxy S23",
-      "quantity": 1,
-      "price": 999.00
-    }
-  ],
-  "paymentMethod": "UPI"
+  "amount": "100.00",
+  "currency": "USD",
+  "orderId": "ORDER123"
 }
 ```
 
 #### Response:
 ```json
 {
-  "success": true,
-  "orderId": "FLIPKART_ORDER_12345",
-  "customerId": "CUST_67890",
-  "amount": 999.00,
-  "currency": "INR",
-  "paymentMethod": "UPI",
-  "qrCode": "https://payments.flipkart.com/qr/placeholder",
-  "paymentUrl": "https://payments.flipkart.com/pay?orderId=FLIPKART_ORDER_12345",
-  "expiresAt": "2024-01-01T12:15:00.000Z",
-  "status": "PENDING",
-  "merchantId": "FLIPKART_MERCHANT_ID",
-  "productDetails": [...]
-}
-```
-
-### Payment Status Check
-- **GET** `/api/v1/payment/status/:orderId` - Check payment status
-
-#### Response:
-```json
-{
-  "success": true,
-  "orderId": "FLIPKART_ORDER_12345",
-  "status": "COMPLETED",
-  "transactionId": "TXN_123456789",
-  "amount": 999.00,
-  "currency": "INR",
-  "paymentMethod": "UPI",
-  "paidAt": "2024-01-01T12:10:00.000Z"
+  "qrcode": "https://example.com/payment/qr/placeholder",
+  "orderId": "ORDER123",
+  "amount": "100.00",
+  "currency": "USD",
+  "status": "pending"
 }
 ```
 
@@ -124,25 +88,10 @@ export const handler = async (event, context) => {
 ## Configuration
 
 Update `src/data/paymentConfig.json` to configure:
-- Flipkart merchant ID
-- Payment URLs
-- Supported currencies (INR, USD)
-- Supported payment methods (UPI, Net Banking, Cards, Wallet)
-- QR code expiry settings
-- Amount limits
-
-## Supported Payment Methods
-
-- UPI (Unified Payments Interface)
-- Net Banking
-- Credit Card
-- Debit Card
-- Digital Wallets
-
-## Supported Currencies
-
-- INR (Indian Rupee) - Primary
-- USD (US Dollar)
+- QR code URLs
+- Supported currencies
+- API version
+- Timeout settings
 
 ## Dependencies
 
