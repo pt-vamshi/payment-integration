@@ -1,0 +1,15 @@
+{
+  "name": "prototype-backend",
+  "private": true,
+  "version": "0.0.1",
+  "type": "module",
+  "scripts": {
+    "start": "NODE_ENV=local node src/app.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.1",
+    "express": "^5.1.0",
+    "serverless-http": "^3.2.0"
+  }
+}

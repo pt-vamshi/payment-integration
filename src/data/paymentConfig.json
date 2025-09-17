@@ -1,0 +1,12 @@
+{
+  "merchantId": "FLIPKART_MERCHANT_ID",
+  "flipkartQRUrl": "https://payments.flipkart.com/qr/placeholder",
+  "flipkartPaymentUrl": "https://payments.flipkart.com/pay",
+  "apiVersion": "1.0",
+  "supportedCurrencies": ["INR", "USD"],
+  "supportedPaymentMethods": ["UPI", "NET_BANKING", "CREDIT_CARD", "DEBIT_CARD", "WALLET"],
+  "timeout": 900000,
+  "qrCodeExpiry": 900,
+  "maxAmount": 100000,
+  "minAmount": 1
+}

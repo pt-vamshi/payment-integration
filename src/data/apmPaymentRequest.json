@@ -1,0 +1,17 @@
+{
+  "orderId": "FLIPKART_ORDER_12345",
+  "amount": 999.00,
+  "currency": "INR",
+  "customerId": "CUST_67890",
+  "merchantId": "FLIPKART_MERCHANT_ID",
+  "productDetails": [
+    {
+      "productId": "PROD_001",
+      "productName": "Samsung Galaxy S23",
+      "quantity": 1,
+      "price": 999.00
+    }
+  ],
+  "paymentMethod": "UPI",
+  "description": "Flipkart order payment"
+}
