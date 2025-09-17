@@ -1,6 +1,6 @@
-# Payment QR Code API
+# Payment Billing API
 
-A simple Express.js API for generating payment QR codes with serverless deployment support.
+A simple API for generating payment QR codes with Cloudflare Workers deployment support.
 
 ## Features
 
@@ -8,7 +8,7 @@ A simple Express.js API for generating payment QR codes with serverless deployme
 - QR code generation
 - CORS enabled
 - Environment-based configuration
-- AWS Lambda deployment ready
+- Cloudflare Workers deployment ready
 - Health check endpoint
 
 ## API Endpoints
@@ -68,9 +68,26 @@ The server will run on `http://localhost:3000` by default.
 
 ## Deployment
 
-### AWS Lambda
+### Cloudflare Workers
 
-The project includes a `lambda.js` file for serverless deployment:
+The project includes a `src/worker.js` file for Cloudflare Workers deployment:
+
+```bash
+# Install Wrangler CLI
+npm install -g wrangler
+
+# Login to Cloudflare
+wrangler login
+
+# Deploy to production
+npm run deploy:production
+```
+
+For detailed deployment instructions, see `CLOUDFLARE_DEPLOYMENT.md`.
+
+### AWS Lambda (Legacy)
+
+The project also includes a `lambda.js` file for AWS Lambda deployment:
 
 ```javascript
 import app from './src/app.js'
@@ -87,11 +104,10 @@ export const handler = async (event, context) => {
 
 ## Configuration
 
-Update `src/data/paymentConfig.json` to configure:
+Update `src/data/testPaymentResponse.json` to configure:
 - QR code URLs
-- Supported currencies
-- API version
-- Timeout settings
+- Payment redirect URLs
+- Response data
 
 ## Dependencies
 

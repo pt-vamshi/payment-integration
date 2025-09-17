@@ -1,0 +1,13 @@
+name = "payment-billing-api"
+main = "src/worker.js"
+compatibility_date = "2024-01-01"
+
+[env.production]
+name = "payment-billing-api"
+
+[env.staging]
+name = "payment-billing-api-staging"
+
+# Environment variables
+[vars]
+NODE_ENV = "production"
